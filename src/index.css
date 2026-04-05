@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --color-brand-50: #f5f7ff;
+  --color-brand-100: #e6eaff;
+  --color-brand-200: #cfd6ff;
+  --color-brand-300: #aab7ff;
+  --color-brand-400: #7f95ff;
+  --color-brand-500: #5c74ff;
+  --color-brand-600: #4a5ae0;
+  --color-brand-700: #3945b3;
+  --color-brand-800: #2a336f;
+  --color-brand-900: #171b3f;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#07111f] text-slate-200 antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(92, 116, 255, 0.18), transparent 30%),
+      radial-gradient(circle at top right, rgba(255, 183, 77, 0.12), transparent 24%),
+      linear-gradient(180deg, rgba(7, 17, 31, 0.98), rgba(7, 17, 31, 1));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-bold tracking-tight text-white;
+  }
+
+  ::selection {
+    background: rgba(92, 116, 255, 0.35);
+    color: white;
+  }
+}
+
+@layer components {
+  .glass {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(24px);
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.25);
+  }
+
+  .glass-strong {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(32px);
+    box-shadow: 0 25px 90px rgba(0, 0, 0, 0.28);
+  }
+
+  .container-shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl;
+  }
+
+  .section-kicker {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-400/25 bg-brand-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.24em] text-brand-200;
+  }
+
+  .nav-link {
+    @apply text-sm font-medium text-slate-300 transition hover:text-white;
+  }
+
+  .metric-card {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(24px);
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.25);
+    border-radius: 1.5rem;
+    padding: 1.25rem;
+  }
+
+  .panel {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(24px);
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.25);
+    border-radius: 1.75rem;
+    padding: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .panel {
+      padding: 2rem;
+    }
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 font-semibold text-white transition hover:bg-brand-400;
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/12 bg-white/5 px-5 py-3 font-semibold text-white transition hover:bg-white/10;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200;
+  }
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(30px);
+  opacity: 0.7;
+}
